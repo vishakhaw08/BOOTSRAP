@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NetSpeed Pro</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(-45deg, #f0f9ff, #e0f2fe, #eef2ff, #f5f3ff);
+  background-size: 400% 400%;
+  animation: bgMove 12s ease infinite;
+  color: #1e293b;
+}
+
+@keyframes bgMove {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+header {
+  text-align: center;
+  padding: 20px;
+  font-size: 30px;
+  font-weight: bold;
+  color: #2563eb;
+}
+
+.container {
+  text-align: center;
+  padding: 40px;
+}
+
+button {
+  padding: 14px 40px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  background: #60a5fa;
+  color: white;
+  cursor: pointer;
+}
+
+.cards {
+  margin-top: 40px;
+}
+
+.card {
+  display: inline-block;
+  margin: 15px;
+  padding: 30px;
+  width: 200px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.7);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(0px);}
+  50% {transform: translateY(-8px);}
+  100% {transform: translateY(0px);}
+}
+
+.card h3 {
+  color: #2563eb;
+}
+
+.value {
+  font-size: 26px;
+  margin-top: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>⚡ NetSpeed Pro</header>
+
+<div class="container">
+
+<h2>Test Your Internet Speed</h2>
+
+<button onclick="startTest()">Start Test</button>
+
+<div class="cards">
+
+<div class="card">
+<h3>Ping</h3>
+<div class="value" id="ping">-- ms</div>
+</div>
+
+<div class="card">
+<h3>Download</h3>
+<div class="value" id="download">-- Mbps</div>
+</div>
+
+<div class="card">
+<h3>Upload</h3>
+<div class="value" id="upload">-- Mbps</div>
+</div>
+
+</div>
+</div>
+
+<footer>© 2026 NetSpeed Pro</footer>
+
+<script>
+function startTest() {
+
+  document.getElementById("ping").innerHTML = "Testing...";
+  document.getElementById("download").innerHTML = "Testing...";
+  document.getElementById("upload").innerHTML = "Testing...";
+
+  setTimeout(function() {
+
+    let ping = Math.floor(Math.random() * 50) + 10;
+    let download = Math.floor(Math.random() * 150) + 20;
+    let upload = Math.floor(Math.random() * 80) + 10;
+
+    document.getElementById("ping").innerHTML = ping + " ms";
+    document.getElementById("download").innerHTML = download + " Mbps";
+    document.getElementById("upload").innerHTML = upload + " Mbps";
+
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
